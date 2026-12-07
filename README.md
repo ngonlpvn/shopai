@@ -1,48 +1,48 @@
 # ShopAI
 
-ShopAI is a React Native coursework prototype for an electronics store. It combines a Vietnamese product catalog and a simulated checkout with a Gemini shopping assistant. A NestJS API handles demo accounts and keeps the Gemini key on the server.
+ShopAI là đồ án môn học mô phỏng cửa hàng thiết bị điện tử trên ứng dụng React Native. Người dùng có thể duyệt danh mục sản phẩm bằng tiếng Việt, thử quy trình đặt hàng và hỏi trợ lý mua sắm dùng Gemini. API viết bằng NestJS xử lý tài khoản dùng thử và giữ khóa API Gemini trên máy chủ.
 
-## What the demo covers
+## Chức năng
 
-- Browse, search, and filter a sample electronics catalog.
-- Open product details, select items, change quantities, and simulate checkout.
-- Register and sign in with a demo account stored in MongoDB. Passwords are stored as salted scrypt hashes.
-- Ask the Vietnamese shopping assistant for general electronics advice.
+- Duyệt, tìm kiếm và lọc danh mục thiết bị điện tử mẫu.
+- Xem chi tiết sản phẩm, chọn mặt hàng, đổi số lượng và mô phỏng đặt hàng.
+- Đăng ký và đăng nhập bằng tài khoản dùng thử lưu trong MongoDB. Mỗi mật khẩu được băm bằng scrypt với một giá trị ngẫu nhiên riêng.
+- Hỏi trợ lý mua sắm bằng tiếng Việt để được tư vấn về thiết bị điện tử.
 
-## Architecture
+## Kiến trúc
 
 ```mermaid
 flowchart LR
-  Mobile[React Native app] -->|Demo accounts and chat| API[NestJS API]
-  API -->|Account profiles| DB[(MongoDB)]
-  API -->|Shopping prompts| AI[Gemini API]
+  Mobile["Ứng dụng React Native"] -->|"Tài khoản dùng thử và trò chuyện"| API[API NestJS]
+  API -->|"Hồ sơ tài khoản"| DB[(MongoDB)]
+  API -->|"Câu hỏi về sản phẩm"| AI[API Gemini]
 ```
 
-| Directory | Contents |
+| Thư mục | Nội dung |
 | --- | --- |
-| [`ShopAIfront/`](ShopAIfront/) | React Native screens, navigation, cart state, and API client |
-| [`shop-aiback/`](shop-aiback/) | NestJS API, MongoDB account model, and Gemini integration |
+| [`ShopAIfront/`](ShopAIfront/) | Màn hình React Native, điều hướng, trạng thái giỏ hàng và mã gọi API |
+| [`shop-aiback/`](shop-aiback/) | API NestJS, mô hình dữ liệu tài khoản trong MongoDB và tích hợp Gemini |
 
-## Run locally
+## Chạy thử trên máy
 
-Use Node.js 22.13 or newer on the Node 22 LTS line, a local MongoDB instance, and an Android emulator. The Android project uses JDK 17 and Android SDK Platform 36. The repository also includes an iOS project. [React Native 0.83 environment setup](https://reactnative.dev/docs/0.83/set-up-your-environment).
+Cần Node.js 22 LTS từ bản 22.13 trở lên, MongoDB chạy trên máy và trình giả lập Android. Phần Android dùng JDK 17 và Android SDK Platform 36. Kho mã nguồn cũng có cấu hình cho iOS. [Hướng dẫn thiết lập React Native 0.83](https://reactnative.dev/docs/0.83/set-up-your-environment).
 
-### 1. Start the API
+### 1. Khởi động API
 
 ```sh
 cd shop-aiback
 npm ci
 ```
 
-Copy [`.env.example`](shop-aiback/.env.example) to `.env` in the same directory. The example uses a fresh local `shopai_demo` database and binds the API to `127.0.0.1:5000`. Start MongoDB before starting the API. To enable the chat demo, add your Gemini key to `GEMINI_API_KEY` in `.env` and choose a supported `GEMINI_MODEL`. [Gemini models](https://ai.google.dev/gemini-api/docs/models).
+Sao chép tệp `.env.example` thành `.env` trong cùng thư mục. Cấu hình mẫu dùng cơ sở dữ liệu cục bộ `shopai_demo` và cho API lắng nghe tại `127.0.0.1:5000`. Hãy khởi động MongoDB trước khi chạy API. Để bật trợ lý mua sắm, điền khóa Gemini vào `GEMINI_API_KEY` trong `.env` và chọn một mô hình được hỗ trợ bằng `GEMINI_MODEL`. [Tệp cấu hình mẫu](shop-aiback/.env.example) · [Danh sách mô hình Gemini](https://ai.google.dev/gemini-api/docs/models).
 
 ```sh
 npm run start:dev
 ```
 
-### 2. Start the mobile app
+### 2. Chạy ứng dụng di động
 
-Open an Android emulator. Run these commands in a new terminal from the repository root.
+Mở trình giả lập Android. Từ thư mục gốc của kho mã nguồn, mở cửa sổ dòng lệnh mới và chạy các lệnh sau.
 
 ```sh
 cd ShopAIfront
@@ -50,28 +50,28 @@ npm ci
 npm run android
 ```
 
-The emulator reaches the development API at `10.0.2.2:5000`. If you change the port or run on a physical phone, update [`src/config.ts`](ShopAIfront/src/config.ts) to match your development setup.
+Trình giả lập gọi API tại `10.0.2.2:5000`. Nếu đổi cổng hoặc chạy trên điện thoại thật, hãy cập nhật địa chỉ API trong tệp cấu hình của ứng dụng. [Cấu hình địa chỉ API](ShopAIfront/src/config.ts).
 
-### 3. Try a demo flow
+### 3. Dùng thử ứng dụng
 
-1. Search for a laptop and add an item to the cart.
-2. Select a payment option to create a simulated order.
-3. Open the account tab and register with test details.
-4. With Gemini configured, open the chat button and ask for a laptop suggestion.
+1. Tìm một máy tính xách tay và thêm sản phẩm vào giỏ hàng.
+2. Chọn phương thức thanh toán để tạo đơn hàng mô phỏng.
+3. Mở mục Tài khoản và đăng ký bằng thông tin dùng thử.
+4. Sau khi cấu hình Gemini, mở cửa sổ trò chuyện và hỏi trợ lý cách chọn máy tính xách tay.
 
 ## API
 
-| Endpoint | Purpose |
+| Đường dẫn | Chức năng |
 | --- | --- |
-| `GET /` | Check that the API is running |
-| `POST /users/register` | Create a demo account with a name, email, and password |
-| `POST /users/login` | Check demo credentials and return the profile |
-| `POST /ai/chat` | Send `{ "prompt": "..." }` and receive `{ "text": "..." }` |
+| `GET /` | Kiểm tra API đang chạy |
+| `POST /users/register` | Tạo tài khoản dùng thử bằng tên, địa chỉ email và mật khẩu |
+| `POST /users/login` | Kiểm tra thông tin đăng nhập và trả về hồ sơ tài khoản |
+| `POST /ai/chat` | Gửi `{ "prompt": "..." }` và nhận `{ "text": "..." }` |
 
-## Checks
+## Kiểm tra
 
-Run `npm run build` and `npm test -- --runInBand` from `shop-aiback`. The backend end-to-end check (`npm run test:e2e -- --runInBand`) also requires the MongoDB settings in `.env`. From `ShopAIfront`, run `npx tsc --noEmit` and `npm test -- --runInBand`.
+Trong `shop-aiback`, chạy `npm run build` để biên dịch và `npm test -- --runInBand` để chạy kiểm thử. Lệnh kiểm thử toàn trình `npm run test:e2e -- --runInBand` cần cấu hình MongoDB trong `.env`. Trong `ShopAIfront`, chạy `npx tsc --noEmit` và `npm test -- --runInBand` để kiểm tra kiểu dữ liệu và chạy kiểm thử ứng dụng.
 
-## Prototype scope
+## Phạm vi đồ án
 
-Product prices and specs are sample data. The cart, order history, and signed-in state live in the current app session. Checkout simulates payment, and demo sign-in returns a profile without issuing a session token. The API is configured for local development. Use test account details when trying the demo.
+Giá và thông số sản phẩm là dữ liệu mẫu. Giỏ hàng, lịch sử đơn hàng và trạng thái đăng nhập chỉ được giữ trong phiên chạy hiện tại. Thanh toán được mô phỏng. Khi đăng nhập thành công, API chỉ trả về hồ sơ tài khoản và chưa cấp mã phiên. API được cấu hình để chạy cục bộ. Hãy dùng thông tin mẫu khi chạy thử.
